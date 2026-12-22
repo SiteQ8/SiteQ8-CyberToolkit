@@ -88,7 +88,7 @@ The log analyzer has a demo that needs no log of your own: choose 10, then 4. Th
 
 SiteQ8 CyberToolkit is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a new way of attacking web sites becomes common its mark is added to the log check, and what the book says about reading logs is reviewed against it. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The marks the log check looks for are examples of what the book says about logs, and there is one more whenever a new way of attacking web sites becomes common. It adds:
 
 - How the strength of a password is worked out, and why length counts for more than symbols (chapter 6, Identity, Access and National Digital Identity)
 - Nine headers that protect a web page, and what goes wrong without each one (chapter 9, Application Security and Open Banking)
@@ -108,7 +108,7 @@ Its information is used to update his textbook, [Cybersecurity in the Gulf](http
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين يشيع أسلوب جديد في مهاجمة المواقع تضاف علامته إلى فاحص السجلات، ثم يراجع عليها ما يشرحه الكتاب عن قراءة السجلات.
+العلامات التي يبحث عنها فاحص السجلات أمثلة لما يقوله الكتاب عن السجلات، وتزيد واحدة كلما شاع أسلوب جديد في مهاجمة المواقع.
 
 - حساب قوة كلمة المرور من طولها وتنوعها، ويظهر منه لماذا يغلب الطول التعقيد (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
 - تسع ترويسات تحمي صفحة الويب، وما يحدث إذا غابت إحداها (الفصل 9، أمن التطبيقات والتطوير الآمن)
