@@ -133,7 +133,7 @@ if [[ "$LOG_TYPE" == "web" ]]; then
   for pattern_entry in "${SCAN_PATTERNS[@]}"; do
     label="${pattern_entry%%:*}"
     pattern="${pattern_entry#*:}"
-    COUNT=$(grep -icE "$pattern" "$LOG_FILE" 2>/dev/null || echo 0)
+    COUNT=$(grep -icE "$pattern" "$LOG_FILE" 2>/dev/null)
     if [[ "$COUNT" -gt 0 ]]; then
       if [[ "$COUNT" -gt 50 ]]; then
         error "${BOLD}${label}${RESET}: ${RED}$COUNT${RESET} events detected $(risk_badge HIGH)"

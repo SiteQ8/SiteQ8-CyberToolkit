@@ -7,7 +7,7 @@ source "$SCRIPT_DIR/lib/utils.sh"
 
 section "Port Scanner"
 
-TARGET=$(get_target "Enter target IP or domain")
+TARGET=$(get_target "Enter target IP or domain") || exit 1
 init_report "port_scanner" "$TARGET"
 
 echo -ne "  ${BOLD}${WHITE}Scan mode [1=Common 2=Full 3=Custom]: ${RESET}"
@@ -36,13 +36,14 @@ if optional_tool nmap; then
     NMAP_ARGS="-T4 -p $PORT_RANGE"
   fi
 
+  # One line holds every port of the host: 22/open/tcp//ssh//OpenSSH 9.6/, 80/open/tcp//http///
   nmap $NMAP_ARGS -sV --open -oG - "$TARGET" 2>/dev/null | \
-  while IFS= read -r line; do
-    if echo "$line" | grep -q "open"; then
-      port=$(echo "$line" | grep -oP '\d+/open' | head -1)
-      svc=$(echo "$line" | grep -oP '(?<=open/)[^\s]+' | head -1)
-      echo -e "  ${GREEN}[OPEN]${RESET}  Port ${BOLD}${port%%/*}${RESET}  ${GRAY}$svc${RESET}"
-      log_report "[OPEN] $port $svc"
+    sed -n 's/.*Ports: //p' | tr ',' '\n' | \
+  while IFS=/ read -r port state proto _ svc _; do
+    if [[ "$state" == "open" ]]; then
+      port="${port// }"
+      echo -e "  ${GREEN}[OPEN]${RESET}  Port ${BOLD}${port}${RESET}  ${GRAY}$proto $svc${RESET}"
+      log_report "[OPEN] $port/$proto $svc"
     fi
   done
 

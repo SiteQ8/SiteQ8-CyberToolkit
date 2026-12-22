@@ -14,18 +14,20 @@ section() { echo -e "\n${BOLD}${BLUE}── $* ${RESET}${GRAY}$(printf '─%.0s'
 finding() { echo -e "  ${MAGENTA}[→]${RESET} $*"; }
 
 # ─── Target Input ─────────────────────────────────────────────────────────────
+# The checks read the target with TARGET=$(get_target ...), so only the target
+# goes to standard output and what is said to the user goes to standard error.
 get_target() {
   local prompt="${1:-Enter target (domain/IP)}"
   if [[ -n "$DIRECT_TARGET" ]]; then
     TARGET="$DIRECT_TARGET"
-    info "Using target: ${BOLD}$TARGET${RESET}"
+    info "Using target: ${BOLD}$TARGET${RESET}" >&2
   else
-    echo -ne "  ${BOLD}${WHITE}$prompt: ${RESET}"
+    echo -ne "  ${BOLD}${WHITE}$prompt: ${RESET}" >&2
     read -r TARGET
   fi
   TARGET="${TARGET// /}"  # strip spaces
   if [[ -z "$TARGET" ]]; then
-    error "No target specified."
+    error "No target specified." >&2
     exit 1
   fi
   echo "$TARGET"
@@ -46,6 +48,11 @@ optional_tool() {
     return 1
   fi
   return 0
+}
+
+# Runs a command for at most $1 seconds, or with no limit where `timeout` is missing
+limited() {
+  if command -v timeout &>/dev/null; then timeout "$@"; else shift; "$@"; fi
 }
 
 # ─── Report Writer ────────────────────────────────────────────────────────────
@@ -80,11 +87,12 @@ is_ip() {
 }
 
 is_domain() {
-  [[ "$1" =~ ^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z]{2,})+$ ]]
+  [[ "$1" =~ ^([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+([a-zA-Z]{2,}|xn--[a-zA-Z0-9-]+)$ ]]
 }
 
+# For an alias dig answers with the alias first and the address after it
 resolve_ip() {
-  dig +short "$1" 2>/dev/null | head -1
+  dig +short "$1" 2>/dev/null | grep -E '^[0-9.]+$' | head -1
 }
 
 # ─── Progress / Spinner ───────────────────────────────────────────────────────

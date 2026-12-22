@@ -7,7 +7,7 @@ source "$SCRIPT_DIR/lib/utils.sh"
 
 section "DNS Enumerator"
 
-TARGET=$(get_target "Enter domain to enumerate")
+TARGET=$(get_target "Enter domain to enumerate") || exit 1
 init_report "dns_enum" "$TARGET"
 
 require_tool dig || exit 1
@@ -64,7 +64,7 @@ NS=$(query NS "$TARGET")
 if [[ -n "$NS" ]]; then
   while IFS= read -r ns; do
     ns_ip=$(query A "$ns")
-    print_record "NS" "${ns}  ${GRAY}→ ${ns_ip}${RESET}"
+    print_record "NS" "${ns}  → ${ns_ip}"
     log_report "[NS] $ns -> $ns_ip"
   done <<< "$NS"
 fi
@@ -129,7 +129,7 @@ while IFS= read -r ns; do
   ns="${ns%.}" # strip trailing dot
   info "Trying NS: ${BOLD}$ns${RESET}"
   AXFR=$(dig AXFR "$TARGET" "@$ns" 2>/dev/null)
-  if echo "$AXFR" | grep -qv "Transfer failed\|REFUSED\|SERVFAIL"; then
+  if echo "$AXFR" | grep -qvE "Transfer failed|REFUSED|SERVFAIL"; then
     if echo "$AXFR" | grep -q "SOA"; then
       error "Zone transfer SUCCEEDED on $ns — $(risk_badge HIGH)"
       echo "$AXFR" | grep -v "^;" | while IFS= read -r line; do

@@ -37,7 +37,7 @@ bash toolkit.sh --module 4 example.com
 | 2 | Port scanner | Finds open TCP ports with `nmap`, or with Bash alone when `nmap` is missing: common ports, all of them, or a range |
 | 3 | DNS enumerator | Reads the A, AAAA, MX, NS, TXT, CNAME and SOA records, looks at SPF and DMARC, and tries a zone transfer |
 | 4 | SSL/TLS analyzer | Reads the certificate and its expiry date, tries each protocol version, and names the cipher the server chose |
-| 5 | HTTP header inspector | Looks for nine security headers, checks the flags of the cookies, and shows what the server says about itself |
+| 5 | HTTP header inspector | Looks for nine security headers and judges their values, checks the flags of the cookies, and shows what the server says about itself |
 | 6 | Subdomain finder | Tries 130 common names, then reads the certificates recorded at crt.sh |
 | 7 | Whois and IP intel | Shows who registered a domain, and the owner and location of an address |
 | 8 | Web tech fingerprinter | Recognises the CMS, frameworks, JavaScript libraries and CDN behind a page, and asks for six known files such as `.env` |
@@ -49,6 +49,12 @@ Every check except the password auditor writes a dated report in `reports/`, a f
 
 ```bash
 grep '\[FINDING\]' reports/*.txt
+```
+
+The checks have a test of their own. It runs them against a small server on your machine and asks nothing outside it:
+
+```bash
+bash tests/checks.sh
 ```
 
 ## What it prints
@@ -68,11 +74,12 @@ The log analyzer has a demo that needs no log of your own: choose 10, then 4. Th
 
 ## Limits
 
-- Known fault: checks 1 to 8 and 11 do not receive the target correctly, because `get_target` in `lib/utils.sh` returns the text of its prompt together with the name. The password and log checks are not affected.
 - Checks 6 and 7 send the name or the address you give them to crt.sh and ipinfo.io.
+- When a name points to another name, check 6 shows that other name where it says IP.
 - When the password auditor reads a file, it shows each password on the screen.
-- The header score counts which headers are present, not whether their values are good.
-- Several checks rely on GNU `grep`, so they do not run on macOS as it comes.
+- The header score counts a header when its value protects, so `max-age=0` or `unsafe-url` earns nothing. In version 1.0.0 any value counted, so a site can score lower now without having changed.
+- An old protocol is tried only if your own `openssl` still speaks it. Where it does not, the TLS check says that the protocol was not tested.
+- The scripts are written for Linux. On macOS install a newer Bash first, and leave out check 1, which reads the network with `ip` and `ss`.
 
 <!-- about -->
 ## The author and the book

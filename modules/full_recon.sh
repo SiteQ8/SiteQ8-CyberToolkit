@@ -14,9 +14,10 @@ echo -ne "  ${BOLD}${WHITE}I confirm I have authorization for this target [yes/N
 read -r CONFIRM
 [[ "${CONFIRM,,}" != "yes" ]] && error "Authorization not confirmed. Aborting." && exit 1
 
-TARGET=$(get_target "Enter target domain")
+TARGET=$(get_target "Enter target domain") || exit 1
 export DIRECT_TARGET="$TARGET"
 
+mkdir -p "$REPORT_DIR"
 MASTER_REPORT="$REPORT_DIR/full_recon_${TARGET//[^a-zA-Z0-9]/_}_$(date +%Y%m%d_%H%M%S).txt"
 
 {
@@ -68,4 +69,4 @@ echo ""
 success "Master report saved: ${GRAY}$MASTER_REPORT${RESET}"
 echo ""
 info "Open the report with: ${GRAY}less $MASTER_REPORT${RESET}"
-info "Or grep findings:     ${GRAY}grep '\[FINDING\]' $MASTER_REPORT${RESET}"
+info "Only the findings:    ${GRAY}grep '\[FINDING\]' $REPORT_DIR/*.txt${RESET}"

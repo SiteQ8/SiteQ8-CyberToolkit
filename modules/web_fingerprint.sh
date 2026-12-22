@@ -9,7 +9,7 @@ section "Web Technology Fingerprinter"
 
 require_tool curl || exit 1
 
-TARGET=$(get_target "Enter URL (e.g. https://example.com)")
+TARGET=$(get_target "Enter URL (e.g. https://example.com)") || exit 1
 [[ "$TARGET" != http* ]] && TARGET="https://$TARGET"
 
 DOMAIN=$(echo "$TARGET" | awk -F/ '{print $3}')
@@ -39,7 +39,7 @@ detect() {
   local label="$1" pattern="$2" source="${3:-both}"
   local found=""
   if [[ "$source" == "headers" || "$source" == "both" ]]; then
-    found=$(echo "$HEADERS" | grep -iE "$pattern" | head -1 | sed 's/\r//')
+    found=$(echo "$HEADERS" | grep -iE "$pattern" | head -1 | tr -d '\r')
   fi
   if [[ -z "$found" && ( "$source" == "body" || "$source" == "both" ) ]]; then
     found=$(echo "$RESP" | grep -ioE "$pattern" | head -1)
@@ -70,7 +70,7 @@ declare -A CMS_PATTERNS=(
   ["DotNetNuke"]="DotNetNuke|dnn_"
   ["Laravel"]="laravel_session|laravel"
   ["Django"]="csrfmiddlewaretoken|django"
-  ["Ruby on Rails"]="X-Runtime.*Ruby|rails-|Rack"
+  ["Ruby on Rails"]="X-Runtime.*Ruby|rails-|X-Rack-"
   ["ASP.NET"]="ASP.NET|__VIEWSTATE|AspNet"
 )
 
@@ -106,7 +106,7 @@ declare -A JS_PATTERNS=(
 for lib in "${!JS_PATTERNS[@]}"; do
   PAT="${JS_PATTERNS[$lib]}"
   if echo "$RESP" | grep -iqE "$PAT"; then
-    VER=$(echo "$RESP" | grep -ioE "$PAT" | head -1 | grep -oP '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -1)
+    VER=$(echo "$RESP" | grep -ioE "$PAT" | head -1 | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -1)
     echo -e "  ${GREEN}[JS]${RESET}  ${BOLD}${lib}${RESET}  ${GRAY}${VER:+v$VER}${RESET}"
     log_report "[JS] $lib ${VER:+v$VER}"
   fi
@@ -157,9 +157,9 @@ done
 
 # ── Meta Info ─────────────────────────────────────────────────────────────────
 section "Page Metadata"
-TITLE=$(echo "$RESP" | grep -ioP '(?<=<title>)[^<]+' | head -1)
-GENERATOR=$(echo "$RESP" | grep -ioP '(?<=name="generator" content=")[^"]+' | head -1)
-DESCRIPTION=$(echo "$RESP" | grep -ioP '(?<=name="description" content=")[^"]+' | head -1 | cut -c1-80)
+TITLE=$(echo "$RESP" | grep -ioE '<title>[^<]+' | head -1 | cut -d'>' -f2-)
+GENERATOR=$(echo "$RESP" | grep -ioE 'name="generator" content="[^"]+' | head -1 | cut -d'"' -f4)
+DESCRIPTION=$(echo "$RESP" | grep -ioE 'name="description" content="[^"]+' | head -1 | cut -d'"' -f4 | cut -c1-80)
 
 [[ -n "$TITLE" ]]       && info "Title:       ${BOLD}$TITLE${RESET}"
 [[ -n "$GENERATOR" ]]   && info "Generator:   ${BOLD}$GENERATOR${RESET}" && log_report "[META] Generator: $GENERATOR"

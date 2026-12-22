@@ -20,7 +20,7 @@ REPORT_DIR="$SCRIPT_DIR/reports"
 source "$LIB_DIR/colors.sh"
 source "$LIB_DIR/utils.sh"
 
-VERSION="1.0.0"
+VERSION="1.1.0"
 AUTHOR="SiteQ8"
 GITHUB="https://github.com/SiteQ8"
 
@@ -107,7 +107,7 @@ if [[ "$1" == "--version" || "$1" == "-v" ]]; then
 fi
 
 if [[ "$1" == "--help" || "$1" == "-h" ]]; then
-  echo "Usage: $0 [--version] [--module <1-11>] [--target <host>]"
+  echo "Usage: $0 [--version] [--module <1-11> --target <host>]"
   echo ""
   echo "  --module <n>    Run a specific module directly"
   echo "  --target <h>    Pre-fill target for non-interactive use"
@@ -119,6 +119,7 @@ fi
 if [[ "$1" == "--module" && -n "$2" ]]; then
   banner
   export DIRECT_TARGET="$3"
+  [[ "$3" == "--target" ]] && DIRECT_TARGET="$4"
   run_module "$2"
   exit 0
 fi

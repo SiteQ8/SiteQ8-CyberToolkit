@@ -9,7 +9,7 @@ section "Subdomain Finder"
 
 require_tool dig || exit 1
 
-TARGET=$(get_target "Enter root domain (e.g. example.com)")
+TARGET=$(get_target "Enter root domain (e.g. example.com)") || exit 1
 init_report "subdomain" "$TARGET"
 
 # ── Built-in Wordlist ─────────────────────────────────────────────────────────
@@ -87,8 +87,8 @@ section "Certificate Transparency (crt.sh)"
 if optional_tool curl; then
   info "Querying crt.sh for historical certificates..."
   CT_RESULTS=$(curl -sk "https://crt.sh/?q=%.${TARGET}&output=json" 2>/dev/null | \
-    grep -oP '"name_value":"[^"]*"' | \
-    cut -d'"' -f4 | \
+    grep -oE '"name_value":"[^"]*"' | \
+    cut -d'"' -f4 | sed 's/\\n/ /g' | tr ' ' '\n' | \
     sort -u | \
     grep -v "^\*\." | \
     grep "\.$TARGET$")

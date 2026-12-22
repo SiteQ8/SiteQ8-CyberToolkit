@@ -9,7 +9,7 @@ section "HTTP Header Inspector"
 
 require_tool curl || exit 1
 
-TARGET=$(get_target "Enter URL (e.g. https://example.com)")
+TARGET=$(get_target "Enter URL (e.g. https://example.com)") || exit 1
 [[ "$TARGET" != http* ]] && TARGET="https://$TARGET"
 
 init_report "http_headers" "$TARGET"
@@ -68,16 +68,59 @@ declare -A SEC_HEADERS=(
   ["Cross-Origin-Resource-Policy"]="Controls cross-origin resource loading"
 )
 
+# What a header needs in order to count in the score
+declare -A NEEDS=(
+  ["Strict-Transport-Security"]="max-age of six months (15768000) or more"
+  ["Content-Security-Policy"]="script-src or default-src that allows neither inline scripts nor any site"
+  ["X-Frame-Options"]="DENY or SAMEORIGIN"
+  ["X-Content-Type-Options"]="nosniff"
+  ["Referrer-Policy"]="no-referrer, same-origin, strict-origin or strict-origin-when-cross-origin"
+  ["Permissions-Policy"]="at least one feature closed or limited, such as camera=()"
+  ["X-XSS-Protection"]="0, or 1; mode=block"
+  ["Cross-Origin-Opener-Policy"]="same-origin or same-origin-allow-popups"
+  ["Cross-Origin-Resource-Policy"]="same-origin or same-site"
+)
+
+# Whether a policy keeps foreign scripts out: script-src decides, or default-src when there is none
+csp_protects() {
+  local rules src
+  rules=$(tr ';' '\n' <<< "$1" | sed 's/^ *//')
+  src=$(grep -E '^script-src( |$)' <<< "$rules" || grep -E '^default-src( |$)' <<< "$rules")
+  [[ -n "$src" ]] || return 1
+  # browsers ignore 'unsafe-inline' beside a nonce or a hash, and open sources too beside 'strict-dynamic'
+  [[ "$src" == *"'strict-dynamic'"* ]] && return 0
+  [[ "$src" == *"'nonce-"* || "$src" == *"'sha"* ]] && src="${src//\'unsafe-inline\'/}"
+  ! grep -qE "'unsafe-inline'| (\*|https?:|data:)( |$)" <<< "$src"
+}
+
+value_protects() {
+  local v="${2,,}"
+  case "$1" in
+    Strict-Transport-Security)    [[ "$v" =~ max-age=\"?([0-9]+) ]] && (( 10#${BASH_REMATCH[1]} >= 15768000 )) ;;
+    Content-Security-Policy)      csp_protects "$v" ;;
+    X-Frame-Options)              [[ "$v" == "deny" || "$v" == "sameorigin" ]] ;;
+    X-Content-Type-Options)       [[ "$v" == "nosniff" ]] ;;
+    Referrer-Policy)              [[ "${v##*,}" =~ ^\ *(no-referrer|same-origin|strict-origin|strict-origin-when-cross-origin)$ ]] ;;
+    Permissions-Policy)           [[ "$v" == *"=("* ]] ;;
+    X-XSS-Protection)             [[ "$v" == "0" || "$v" =~ ^1\ *\;\ *mode=block ]] ;;
+    Cross-Origin-Opener-Policy)   [[ "$v" == "same-origin" || "$v" == "same-origin-allow-popups" ]] ;;
+    Cross-Origin-Resource-Policy) [[ "$v" == "same-origin" || "$v" == "same-site" ]] ;;
+  esac
+}
+
 SCORE=0
 TOTAL=0
 
 for header in "${!SEC_HEADERS[@]}"; do
   TOTAL=$((TOTAL+1))
-  VALUE=$(echo "$HEADERS" | grep -i "^${header}:" | cut -d: -f2- | sed 's/^ //')
-  if [[ -n "$VALUE" ]]; then
+  VALUE=$(echo "$HEADERS" | tr -d '\r' | grep -i "^${header}:" | tail -1 | cut -d: -f2- | sed 's/^ *//; s/ *$//')
+  if [[ -n "$VALUE" ]] && value_protects "$header" "$VALUE"; then
     success "${BOLD}${header}${RESET}  ${GRAY}${VALUE:0:60}${RESET}"
     SCORE=$((SCORE+1))
     log_report "[PRESENT] $header: $VALUE"
+  elif [[ -n "$VALUE" ]]; then
+    warn "Weak: ${BOLD}${header}${RESET}  ${GRAY}${VALUE:0:60} → needs ${NEEDS[$header]}${RESET}"
+    log_report "[WEAK] $header: $VALUE"
   else
     error "Missing: ${BOLD}${header}${RESET}  ${GRAY}→ ${SEC_HEADERS[$header]}${RESET}"
     log_report "[MISSING] $header"
@@ -93,7 +136,7 @@ BAR_EMPTY=$((20 - BAR_FULL))
 printf "  ["
 for ((i=0;i<BAR_FULL;i++)); do printf "${GREEN}█${RESET}"; done
 for ((i=0;i<BAR_EMPTY;i++)); do printf "${GRAY}░${RESET}"; done
-printf "]  ${BOLD}%d/%d${RESET} headers present (%d%%)\n" "$SCORE" "$TOTAL" "$PCT"
+printf "]  ${BOLD}%d/%d${RESET} headers with a value that protects (%d%%)\n" "$SCORE" "$TOTAL" "$PCT"
 
 if [[ $PCT -lt 50 ]]; then
   error "Poor security header posture $(risk_badge HIGH)"

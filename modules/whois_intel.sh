@@ -7,7 +7,7 @@ source "$SCRIPT_DIR/lib/utils.sh"
 
 section "Whois & IP Intelligence"
 
-TARGET=$(get_target "Enter domain or IP")
+TARGET=$(get_target "Enter domain or IP") || exit 1
 init_report "whois_intel" "$TARGET"
 
 # ── Resolve IP ────────────────────────────────────────────────────────────────
@@ -48,7 +48,7 @@ if optional_tool whois; then
   log_report "Expires: $EXPIRES"
 
   # Registrant privacy check
-  if echo "$WHOIS_DATA" | grep -qi "privacy\|redacted\|proxy"; then
+  if echo "$WHOIS_DATA" | grep -qiE "privacy|redacted|proxy"; then
     info "Registrant info is privacy-protected."
   else
     warn "Registrant details may be public — check report for details."
@@ -70,14 +70,16 @@ section "IP Geolocation & ASN"
 if [[ -n "$IP" ]] && optional_tool curl; then
   GEO=$(curl -sk --max-time 8 "https://ipinfo.io/${IP}/json" 2>/dev/null)
   if [[ -n "$GEO" ]]; then
-    ORG=$(echo "$GEO"      | grep -oP '"org":\s*"\K[^"]+')
-    CITY=$(echo "$GEO"     | grep -oP '"city":\s*"\K[^"]+')
-    REGION=$(echo "$GEO"   | grep -oP '"region":\s*"\K[^"]+')
-    COUNTRY=$(echo "$GEO"  | grep -oP '"country":\s*"\K[^"]+')
-    TZ=$(echo "$GEO"       | grep -oP '"timezone":\s*"\K[^"]+')
-    HOSTNAME=$(echo "$GEO" | grep -oP '"hostname":\s*"\K[^"]+')
-    LOC=$(echo "$GEO"      | grep -oP '"loc":\s*"\K[^"]+')
-    BOGON=$(echo "$GEO"    | grep -oP '"bogon":\s*\K[a-z]+')
+    # the value of one field of the answer
+    geo() { grep -oE "\"$1\": *(\"[^\"]*\"|[a-z]+)" <<< "$GEO" | head -1 | sed -E 's/^"[^"]*": *//; s/"//g'; }
+    ORG=$(geo org)
+    CITY=$(geo city)
+    REGION=$(geo region)
+    COUNTRY=$(geo country)
+    TZ=$(geo timezone)
+    HOSTNAME=$(geo hostname)
+    LOC=$(geo loc)
+    BOGON=$(geo bogon)
 
     table_header "Field" "Value"
     table_row "IP"        "$IP"
@@ -94,7 +96,7 @@ if [[ -n "$IP" ]] && optional_tool curl; then
     [[ "$BOGON" == "true" ]] && warn "IP is in a bogon/private range."
 
     # Hosting/Cloud detection
-    if echo "$ORG" | grep -qi "amazon\|AWS\|Azure\|Google\|Cloudflare\|Fastly\|Akamai\|DigitalOcean\|Linode"; then
+    if echo "$ORG" | grep -qiE "amazon|AWS|Azure|Google|Cloudflare|Fastly|Akamai|DigitalOcean|Linode"; then
       info "Hosted on cloud/CDN: ${BOLD}$ORG${RESET}"
       log_report "[CLOUD] $ORG"
     fi

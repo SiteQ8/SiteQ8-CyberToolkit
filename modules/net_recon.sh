@@ -7,7 +7,7 @@ source "$SCRIPT_DIR/lib/utils.sh"
 
 section "Network Reconnaissance"
 
-TARGET=$(get_target "Enter target IP or domain")
+TARGET=$(get_target "Enter target IP or domain") || exit 1
 init_report "net_recon" "$TARGET"
 
 # Resolve if domain
