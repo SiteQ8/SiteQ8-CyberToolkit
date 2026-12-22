@@ -33,14 +33,14 @@ bash toolkit.sh --module 4 example.com
 
 | No. | Check | What it does |
 |---|---|---|
-| 1 | Network recon | Pings a host and traces the route to it, then lists the neighbours, interfaces, routes and connections of your own machine |
+| 1 | Network recon | Pings a host and traces the route to it, then lists the neighbors, interfaces, routes and connections of your own machine |
 | 2 | Port scanner | Finds open TCP ports with `nmap`, or with Bash alone when `nmap` is missing: common ports, all of them, or a range |
 | 3 | DNS enumerator | Reads the A, AAAA, MX, NS, TXT, CNAME and SOA records, looks at SPF and DMARC, and tries a zone transfer |
 | 4 | SSL/TLS analyzer | Reads the certificate and its expiry date, tries each protocol version, and names the cipher the server chose |
 | 5 | HTTP header inspector | Looks for nine security headers and judges their values, checks the flags of the cookies, and shows what the server says about itself |
 | 6 | Subdomain finder | Tries 130 common names, then reads the certificates recorded at crt.sh |
 | 7 | Whois and IP intel | Shows who registered a domain, and the owner and location of an address |
-| 8 | Web tech fingerprinter | Recognises the CMS, frameworks, JavaScript libraries and CDN behind a page, and asks for six known files such as `.env` |
+| 8 | Web tech fingerprinter | Recognizes the CMS, frameworks, JavaScript libraries and CDN behind a page, and asks for six known files such as `.env` |
 | 9 | Password auditor | Measures one password or a file of them: length, kinds of character, entropy, and an estimate of the time to guess it |
 | 10 | Log analyzer | Counts the signs of SQL injection, XSS, path traversal, scanners and password guessing in a web log, and the logins in an auth log |
 | 11 | Full recon suite | Runs checks 2 to 8 on one target, after you confirm that you have permission |
@@ -68,8 +68,8 @@ The log analyzer has a demo that needs no log of your own: choose 10, then 4. Th
     ↳ 10.0.0.1 - - [01/Mar/2024:10:00:02 +0000] "GET /../../../etc/passwd HTTP/1.1" 404 567
     ↳ 10.0.0.1 - - [01/Mar/2024:10:00:03 +0000] "GET /../../../etc/shadow HTTP/1.1" 404 567
   [!] Brute Force (401): 4 events [LOW]
-    ↳ 45.33.32.156 - - [01/Mar/2024:10:00:05 +0000] "POST /login.php HTTP/1.1" 401 89
-    ↳ 45.33.32.156 - - [01/Mar/2024:10:00:06 +0000] "POST /login.php HTTP/1.1" 401 89
+    ↳ 192.0.2.156 - - [01/Mar/2024:10:00:05 +0000] "POST /login.php HTTP/1.1" 401 89
+    ↳ 192.0.2.156 - - [01/Mar/2024:10:00:06 +0000] "POST /login.php HTTP/1.1" 401 89
 ```
 
 ## Limits
