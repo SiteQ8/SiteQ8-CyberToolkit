@@ -11,7 +11,7 @@ echo -e "  ${GRAY}Analyze password strength, entropy, policy compliance, and"
 echo -e "  check common breach patterns — no data leaves your machine.${RESET}"
 echo ""
 
-# ── Common Passwords List (top 100) ──────────────────────────────────────────
+# ── A short list of common passwords ──────────────────────────────────────────
 COMMON_PASSWORDS=(
   "123456" "password" "123456789" "12345678" "12345" "1234567" "1234567890"
   "qwerty" "abc123" "111111" "123123" "admin" "letmein" "welcome" "monkey"

@@ -1,241 +1,117 @@
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
+    <img src="about/logo.svg" height="84" alt="SiteQ8 CyberToolkit">
+  </picture>
+</p>
+<!-- /logo -->
+
 # SiteQ8 CyberToolkit
 
-> A powerful, modular bash-based cybersecurity toolkit for ethical security assessment, recon, and analysis.
+Eleven command-line checks for a domain, a server or a log, written in Bash. Each check is a script of its own, and one menu runs them all.
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Shell](https://img.shields.io/badge/shell-bash-orange)
-![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS-lightgrey)
+It is for learning, and for systems you own or have written permission to test. Testing a system without permission is a crime in Kuwait and across the Gulf, whatever the intention.
 
----
+## Run it
 
-```
-  ██████╗ ██╗████████╗███████╗ ██████╗ █████╗ 
- ██╔════╝ ██║╚══██╔══╝██╔════╝██╔═══██╗╚════██╗
- ╚██████╗ ██║   ██║   █████╗  ██║   ██║ █████╔╝
-  ╚════██╗██║   ██║   ██╔══╝  ██║▄▄ ██║ ╔══██╗
-  ██████╔╝██║   ██║   ███████╗╚██████╔╝ █████╔╝
-  ╚═════╝ ╚═╝   ╚═╝   ╚══════╝ ╚══▀▀═╝ ╚════╝ 
-```
-
----
-
-## Legal Disclaimer
-
-> **This tool is for authorized security testing and educational purposes only.**  
-> Unauthorized scanning, probing, or attacking systems is illegal in most jurisdictions.  
-> The author is not responsible for misuse. Always get written permission before testing.
-
----
-
-## Features
-
-| Module | Description |
-|---|---|
-| 🌐 Network Recon | Ping, traceroute, ARP, interfaces, routing, connections |
-| 🔍 Port Scanner | TCP scan with nmap (or bash fallback), service banners, risk reference |
-| 🧬 DNS Enumerator | A/AAAA/MX/NS/TXT/SOA/CNAME, DMARC/SPF audit, zone transfer test |
-| 🔐 SSL/TLS Analyzer | Cert validity, expiry, protocol support, weak ciphers, entropy |
-| 🔎 HTTP Headers | Security headers audit, scoring, cookie flags, info disclosure |
-| 🕵️ Subdomain Finder | 80+ wordlist + crt.sh CT logs + takeover detection |
-| 📡 Whois & IP Intel | Domain whois, IP geolocation/ASN, Shodan/VT/Censys links |
-| 🧪 Web Fingerprinter | CMS, frameworks, JS libraries, CDN, WAF, sensitive file check |
-| 🔑 Password Auditor | Entropy analysis, crack-time estimate, policy check, batch audit |
-| 📋 Log Analyzer | Web/auth log parsing, attack detection (SQLi, XSS, LFI, brute-force) |
-| 🚀 Full Recon Suite | Runs all modules in sequence with a master report |
-
----
-
-## Quick Start
+You need Linux, Bash 4 or later, `curl` and `dig`. Check 4 also needs `openssl`. `nmap`, `whois` and `traceroute` are used when they are installed.
 
 ```bash
-# Clone the repo
 git clone https://github.com/SiteQ8/SiteQ8-CyberToolkit.git
 cd SiteQ8-CyberToolkit
-
-# Make executable
-chmod +x toolkit.sh modules/*.sh
-
-# Run interactive menu
-./toolkit.sh
-
-# Run specific module
-./toolkit.sh --module 3
-
-# Run module against a target directly
-./toolkit.sh --module 5 --target example.com
+bash toolkit.sh
 ```
 
----
+Choose a check by its number. To go straight to one, give the number and then the target:
 
-## Dependencies
+```bash
+bash toolkit.sh --module 4 example.com
+```
 
-### Required (minimal)
-| Tool | Purpose |
-|---|---|
-| `bash 4+` | Core shell |
-| `curl` | HTTP requests, geo lookup |
-| `dig` | DNS queries |
+## The checks
 
-### Optional (enhance functionality)
-| Tool | Purpose | Install |
+| No. | Check | What it does |
 |---|---|---|
-| `nmap` | Advanced port scanning | `apt install nmap` |
-| `whois` | Domain registration data | `apt install whois` |
-| `openssl` | SSL/TLS analysis | `apt install openssl` |
-| `traceroute` | Route tracing | `apt install traceroute` |
+| 1 | Network recon | Pings a host and traces the route to it, then lists the neighbours, interfaces, routes and connections of your own machine |
+| 2 | Port scanner | Finds open TCP ports with `nmap`, or with Bash alone when `nmap` is missing: common ports, all of them, or a range |
+| 3 | DNS enumerator | Reads the A, AAAA, MX, NS, TXT, CNAME and SOA records, looks at SPF and DMARC, and tries a zone transfer |
+| 4 | SSL/TLS analyzer | Reads the certificate and its expiry date, tries each protocol version, and names the cipher the server chose |
+| 5 | HTTP header inspector | Looks for nine security headers, checks the flags of the cookies, and shows what the server says about itself |
+| 6 | Subdomain finder | Tries 130 common names, then reads the certificates recorded at crt.sh |
+| 7 | Whois and IP intel | Shows who registered a domain, and the owner and location of an address |
+| 8 | Web tech fingerprinter | Recognises the CMS, frameworks, JavaScript libraries and CDN behind a page, and asks for six known files such as `.env` |
+| 9 | Password auditor | Measures one password or a file of them: length, kinds of character, entropy, and an estimate of the time to guess it |
+| 10 | Log analyzer | Counts the signs of SQL injection, XSS, path traversal, scanners and password guessing in a web log, and the logins in an auth log |
+| 11 | Full recon suite | Runs checks 2 to 8 on one target, after you confirm that you have permission |
 
-The toolkit gracefully falls back when optional tools are missing.
-
----
-
-## File Structure
-
-```
-SiteQ8-CyberToolkit/
-├── toolkit.sh              # Main entry point
-├── lib/
-│   ├── colors.sh           # ANSI color definitions
-│   └── utils.sh            # Shared utilities (logging, tables, scoring)
-├── modules/
-│   ├── net_recon.sh        # Network reconnaissance
-│   ├── port_scanner.sh     # Port & service scanner
-│   ├── dns_enum.sh         # DNS enumeration
-│   ├── ssl_analyzer.sh     # SSL/TLS analysis
-│   ├── http_headers.sh     # HTTP security header audit
-│   ├── subdomain_finder.sh # Subdomain discovery
-│   ├── whois_intel.sh      # Whois + IP intelligence
-│   ├── web_fingerprint.sh  # Technology fingerprinting
-│   ├── password_auditor.sh # Password strength analysis
-│   ├── log_analyzer.sh     # Log-based attack detection
-│   └── full_recon.sh       # Combined recon suite
-└── reports/                # Auto-generated reports (gitignored)
-```
-
----
-
-## Report Output
-
-Every module generates a timestamped report in `reports/`:
-
-```
-reports/
-  ssl_tls_example_com_20240301_143022.txt
-  dns_enum_example_com_20240301_143500.txt
-  full_recon_example_com_20240301_144000.txt
-```
-
-Filter all findings from a full recon report:
-```bash
-grep '\[FINDING\]' reports/full_recon_*.txt
-```
-
----
-
-## Module Details
-
-### Port Scanner
-- Uses **nmap** (preferred) with service version detection
-- Falls back to pure **bash /dev/tcp** scanner: no dependencies required
-- Detects and warns on high-risk open ports (RDP, MongoDB, SMB, etc.)
-- Modes: Common ports | Full 1-65535 | Custom range
-
-### DNS Enumerator
-- Checks A, AAAA, MX, NS, TXT, CNAME, SOA records
-- SPF `+all` detection (mail spoofing risk)
-- DMARC presence and enforcement level
-- **Zone transfer (AXFR)** attempt against all nameservers
-- Reverse PTR lookup
-
-### SSL/TLS Analyzer
-- Certificate details: subject, issuer, SANs, serial, key size
-- Expiry countdown with severity-based alerts
-- Protocol support: SSLv2/v3, TLS 1.0/1.1/1.2/1.3
-- Weak cipher detection (RC4, DES, 3DES, MD5, EXPORT, NULL)
-- SHA-1 signature detection
-
-### HTTP Headers Inspector
-- Audits 9 security headers with scoring bar
-- Cookie flag analysis: `HttpOnly`, `Secure`, `SameSite`
-- Server banner and `X-Powered-By` disclosure detection
-- WAF detection via response headers
-
-### Subdomain Finder
-- 80+ curated subdomain wordlist
-- Real-time HTTP status verification for each found subdomain
-- **Subdomain takeover** detection (GitHub Pages, Heroku, S3, Netlify, etc.)
-- Certificate Transparency via `crt.sh` for passive discovery
-
-### Password Auditor
-- Entropy calculation (bits) per password
-- Crack-time estimates: online (1K/s), offline (1B/s), GPU cluster (1T/s)
-- Pattern detection: keyboard walks, dictionary words, repetition
-- Top-100 common password check
-- Batch file audit mode
-
-### Log Analyzer
-- Detects: SQL injection, XSS, path traversal, RCE attempts, scanner/bot UA
-- Brute-force detection (IP-based 401 flood analysis)
-- Top requesting IPs with threat scoring
-- Auth log: failed logins, sudo activity, session events
-- Demo mode for testing without real logs
-
----
-
-## Usage Examples
+Every check except the password auditor writes a dated report in `reports/`, a folder that Git ignores. To see only the findings:
 
 ```bash
-# Interactive menu
-./toolkit.sh
-
-# DNS enumeration on a domain
-./toolkit.sh --module 3 --target example.com
-
-# Check SSL certificate
-./toolkit.sh --module 4 --target example.com
-
-# Full recon (requires authorization confirmation)
-./toolkit.sh --module 11 --target example.com
-
-# Audit a password list
-./toolkit.sh --module 9
-# then choose [2] and provide path to file
-
-# Analyze your web server logs for attacks
-./toolkit.sh --module 10
-# then choose [1] — auto-detects Apache/Nginx logs
+grep '\[FINDING\]' reports/*.txt
 ```
 
----
+## What it prints
 
-## Contributing
+The log analyzer has a demo that needs no log of your own: choose 10, then 4. This is part of its answer.
 
-Contributions are welcome! Please:
+```text
+── Attack Pattern Detection ────────────────────────────────
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/my-module`
-3. Commit your changes: `git commit -m 'Add new module: XYZ'`
-4. Push and open a Pull Request
+  [!] Path Traversal: 2 events [LOW]
+    ↳ 10.0.0.1 - - [01/Mar/2024:10:00:02 +0000] "GET /../../../etc/passwd HTTP/1.1" 404 567
+    ↳ 10.0.0.1 - - [01/Mar/2024:10:00:03 +0000] "GET /../../../etc/shadow HTTP/1.1" 404 567
+  [!] Brute Force (401): 4 events [LOW]
+    ↳ 45.33.32.156 - - [01/Mar/2024:10:00:05 +0000] "POST /login.php HTTP/1.1" 401 89
+    ↳ 45.33.32.156 - - [01/Mar/2024:10:00:06 +0000] "POST /login.php HTTP/1.1" 401 89
+```
 
-Ideas for new modules:
-- `firewall_audit.sh`: iptables/nftables rule review
-- `cms_scanner.sh`: WordPress/Joomla CVE checks  
-- `email_spoof_test.sh`: SPF/DKIM/DMARC sender test
-- `cloud_enum.sh`: S3/GCS bucket enumeration
-- `vuln_scanner.sh`: CVE-based version matching
+## Limits
 
----
+- Known fault: checks 1 to 8 and 11 do not receive the target correctly, because `get_target` in `lib/utils.sh` returns the text of its prompt together with the name. The password and log checks are not affected.
+- Checks 6 and 7 send the name or the address you give them to crt.sh and ipinfo.io.
+- When the password auditor reads a file, it shows each password on the screen.
+- The header score counts which headers are present, not whether their values are good.
+- Several checks rely on GNU `grep`, so they do not run on macOS as it comes.
+
+<!-- about -->
+## The author and the book
+
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+
+SiteQ8 CyberToolkit is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a new way of attacking web sites becomes common its mark is added to the log check, and what the book says about reading logs is reviewed against it. It adds:
+
+- How the strength of a password is worked out, and why length counts for more than symbols (chapter 6, Identity, Access and National Digital Identity)
+- Nine headers that protect a web page, and what goes wrong without each one (chapter 9, Application Security and Open Banking)
+- What attacks look like in the log of a web server, and how to count them on the command line (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+SiteQ8 CyberToolkit أحد عشر فحصا من سطر الأوامر لنطاق أو خادم أو سجل، كل فحص منها ملف مستقل بلغة Bash وتجمعها قائمة واحدة.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+حين يشيع أسلوب جديد في مهاجمة المواقع تضاف علامته إلى فاحص السجلات، ثم يراجع عليها ما يشرحه الكتاب عن قراءة السجلات.
+
+- حساب قوة كلمة المرور من طولها وتنوعها، ويظهر منه لماذا يغلب الطول التعقيد (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
+- تسع ترويسات تحمي صفحة الويب، وما يحدث إذا غابت كل منها (الفصل 9، أمن التطبيقات والتطوير الآمن)
+- علامات الهجوم في سجل خادم الويب وكيف تعد من سطر الأوامر (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+
+<br clear="both">
+
+</div>
+<!-- /about -->
 
 ## License
 
-MIT License, see [LICENSE](LICENSE) for details.
-
----
-
-<div align="center">
-
-**By [SiteQ8](https://github.com/SiteQ8)**
-
-*For educational and authorized security testing only.*
-
-</div>
+MIT, see [LICENSE](LICENSE).
