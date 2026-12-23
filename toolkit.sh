@@ -29,12 +29,12 @@ banner() {
   clear
   echo -e "${CYAN}"
   cat << 'EOF'
-  ██████╗ ██╗████████╗███████╗ ██████╗ ██████╗
- ██╔════╝ ██║╚══██╔══╝██╔════╝██╔═══██╗╚════██╗
- ╚██████╗ ██║   ██║   █████╗  ██║   ██║ █████╔╝
-  ╚════██╗██║   ██║   ██╔══╝  ██║▄▄ ██║██╔═══╝
-  ██████╔╝██║   ██║   ███████╗╚██████╔╝███████╗
-  ╚═════╝ ╚═╝   ╚═╝   ╚══════╝ ╚══▀▀═╝╚══════╝
+  ██████╗ ██╗████████╗███████╗ ██████╗  █████╗
+ ██╔════╝ ██║╚══██╔══╝██╔════╝██╔═══██╗██╔══██╗
+ ╚██████╗ ██║   ██║   █████╗  ██║   ██║╚█████╔╝
+  ╚════██╗██║   ██║   ██╔══╝  ██║▄▄ ██║██╔══██╗
+  ██████╔╝██║   ██║   ███████╗╚██████╔╝╚█████╔╝
+  ╚═════╝ ╚═╝   ╚═╝   ╚══════╝ ╚══▀▀═╝  ╚════╝
 EOF
   echo -e "${RESET}"
   echo -e "  ${BOLD}${WHITE}SiteQ8 CyberToolkit v${VERSION}${RESET}"
@@ -50,18 +50,18 @@ main_menu() {
   echo -e "${BOLD}${BLUE}╔══════════════════════════════════════╗${RESET}"
   echo -e "${BOLD}${BLUE}║         SELECT A MODULE              ║${RESET}"
   echo -e "${BOLD}${BLUE}╠══════════════════════════════════════╣${RESET}"
-  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[1]${RESET}  Network Recon               ${BOLD}${BLUE}║${RESET}"
-  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[2]${RESET}  Port Scanner                ${BOLD}${BLUE}║${RESET}"
-  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[3]${RESET}  DNS Enumerator              ${BOLD}${BLUE}║${RESET}"
-  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[4]${RESET}  SSL/TLS Analyzer            ${BOLD}${BLUE}║${RESET}"
-  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[5]${RESET}  HTTP Header Inspector       ${BOLD}${BLUE}║${RESET}"
-  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[6]${RESET}  Subdomain Finder            ${BOLD}${BLUE}║${RESET}"
-  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[7]${RESET}  Whois & IP Intel            ${BOLD}${BLUE}║${RESET}"
-  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[8]${RESET}  Web Tech Fingerprinter      ${BOLD}${BLUE}║${RESET}"
-  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[9]${RESET}  Password Auditor            ${BOLD}${BLUE}║${RESET}"
-  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[10]${RESET} Log Analyzer                ${BOLD}${BLUE}║${RESET}"
-  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[11]${RESET} Full Recon Suite            ${BOLD}${BLUE}║${RESET}"
-  echo -e "${BOLD}${BLUE}║${RESET}  ${RED}[0]${RESET}  Exit                        ${BOLD}${BLUE}║${RESET}"
+  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[1]${RESET}  Network Recon                  ${BOLD}${BLUE}║${RESET}"
+  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[2]${RESET}  Port Scanner                   ${BOLD}${BLUE}║${RESET}"
+  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[3]${RESET}  DNS Enumerator                 ${BOLD}${BLUE}║${RESET}"
+  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[4]${RESET}  SSL/TLS Analyzer               ${BOLD}${BLUE}║${RESET}"
+  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[5]${RESET}  HTTP Header Inspector          ${BOLD}${BLUE}║${RESET}"
+  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[6]${RESET}  Subdomain Finder               ${BOLD}${BLUE}║${RESET}"
+  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[7]${RESET}  Whois & IP Intel               ${BOLD}${BLUE}║${RESET}"
+  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[8]${RESET}  Web Tech Fingerprinter         ${BOLD}${BLUE}║${RESET}"
+  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[9]${RESET}  Password Auditor               ${BOLD}${BLUE}║${RESET}"
+  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[10]${RESET} Log Analyzer                   ${BOLD}${BLUE}║${RESET}"
+  echo -e "${BOLD}${BLUE}║${RESET}  ${GREEN}[11]${RESET} Full Recon Suite               ${BOLD}${BLUE}║${RESET}"
+  echo -e "${BOLD}${BLUE}║${RESET}  ${RED}[0]${RESET}  Exit                           ${BOLD}${BLUE}║${RESET}"
   echo -e "${BOLD}${BLUE}╚══════════════════════════════════════╝${RESET}"
   echo ""
   echo -ne "${BOLD}${WHITE}Select option: ${RESET}"

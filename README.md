@@ -1,15 +1,14 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
-    <img src="about/logo.svg" height="84" alt="SiteQ8 CyberToolkit">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="about/mark.svg" width="36" height="36" alt="" align="center"> SiteQ8 CyberToolkit
 
-# SiteQ8 CyberToolkit
+<!-- film -->
+![Ten seconds of SiteQ8 CyberToolkit: number 11 of the menu runs seven checks on an invented shop, and one more line keeps only the ten things they found](about/flow.gif)
 
-Eleven command-line checks for a domain, a server or a log, written in Bash. Each check is a script of its own, and one menu runs them all.
+Quick checks for a domain, a server or a log, from one menu.
+
+**[How it works](https://github.3li.info/siteq8-cybertoolkit/)** | [بالعربية](#بالعربية)
+<!-- /film -->
+
+There are eleven of them, written in Bash. Each is a script of its own, and number 11 runs seven of the others on one target.
 
 It is for learning, and for systems you own or have written permission to test. Testing a system without permission is a crime in Kuwait and across the Gulf, whatever the intention.
 
@@ -83,37 +82,31 @@ The log analyzer has a demo that needs no log of your own: choose 10, then 4. Th
 - The scripts are written for Linux. On macOS install a newer Bash first, and leave out check 1, which reads the network with `ip` and `ss`.
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-SiteQ8 CyberToolkit is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+Three of these checks are in my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Chapter 6 works out the strength of a password as number 9 does, chapter 9 goes through the nine headers of number 5, and chapter 19 counts attacks in a log like number 10.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The marks the log check looks for are examples of what the book says about logs, and there is one more whenever a new way of attacking web sites becomes common. It adds:
-
-- How the strength of a password is worked out, and why length counts for more than symbols (chapter 6, Identity, Access and National Digital Identity)
-- Nine headers that protect a web page, and what goes wrong without each one (chapter 9, Application Security and Open Banking)
-- What attacks look like in the log of a web server, and how to count them on the command line (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+SiteQ8 CyberToolkit is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+فحوص سريعة لنطاق أو خادم أو سجل من قائمة واحدة.
 
-&rlm;SiteQ8 CyberToolkit أحد عشر فحصا من سطر الأوامر لنطاق أو خادم أو سجل، كل فحص منها ملف مستقل بلغة Bash وتجمعها قائمة واحدة.
+**[شرحها](https://github.3li.info/siteq8-cybertoolkit/ar/)**
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+ثلاثة من هذه الفحوص في كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، ففي الفصل السادس حساب قوة كلمة المرور كما يحسبها الرقم 9، وفي الفصل التاسع الترويسات التسع التي يبحث عنها الرقم 5، وفي الفصل الرابع عشر عد الهجمات في السجل كما يعدها الرقم 10.
 
-العلامات التي يبحث عنها فاحص السجلات أمثلة لما يقوله الكتاب عن السجلات، وتزيد واحدة كلما شاع أسلوب جديد في مهاجمة المواقع.
-
-- حساب قوة كلمة المرور من طولها وتنوعها، ويظهر منه لماذا يغلب الطول التعقيد (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
-- تسع ترويسات تحمي صفحة الويب، وما يحدث إذا غابت إحداها (الفصل 9، أمن التطبيقات والتطوير الآمن)
-- علامات الهجوم في سجل خادم الويب وكيف تحصى من سطر الأوامر (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+&rlm;SiteQ8 CyberToolkit من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
