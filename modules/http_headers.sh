@@ -19,7 +19,7 @@ log_report "Target: $TARGET"
 info "Fetching headers from ${BOLD}$TARGET${RESET} ..."
 HEADERS=$(curl -sk -I --max-time 10 -L \
   -A "Mozilla/5.0 (SiteQ8 SecurityScanner/1.0)" \
-  "$TARGET" 2>/dev/null)
+  "$TARGET" 2>/dev/null | tr -d '\r')      # each header ends in a carriage return, which would send the next word back over the line
 
 if [[ -z "$HEADERS" ]]; then
   error "Failed to connect to target."
@@ -113,7 +113,7 @@ TOTAL=0
 
 for header in "${!SEC_HEADERS[@]}"; do
   TOTAL=$((TOTAL+1))
-  VALUE=$(echo "$HEADERS" | tr -d '\r' | grep -i "^${header}:" | tail -1 | cut -d: -f2- | sed 's/^ *//; s/ *$//')
+  VALUE=$(echo "$HEADERS" | grep -i "^${header}:" | tail -1 | cut -d: -f2- | sed 's/^ *//; s/ *$//')
   if [[ -n "$VALUE" ]] && value_protects "$header" "$VALUE"; then
     success "${BOLD}${header}${RESET}  ${GRAY}${VALUE:0:60}${RESET}"
     SCORE=$((SCORE+1))

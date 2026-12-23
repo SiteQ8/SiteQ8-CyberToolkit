@@ -139,6 +139,7 @@ prints "check 4, no TLS" "Could not connect"; silent "check 4, no TLS" "EXPIRED"
 run 5 "http://127.0.0.1:$HTTP"
 prints "check 5" "2/9 headers"; prints "check 5" "Weak: X-Frame-Options  ALLOWALL"; writes "check 5" "[WEAK] Referrer-Policy: unsafe-url"
 prints "check 5" "Missing Secure flag"
+prints "check 5, the line is whole" "Server banner disclosed: TestServer/1.0  [LOW]"; silent "check 5, the line is whole" $'\r'
 
 run 6 test.example
 prints "check 6" "old.test.example"; prints "check 6" "Found 2 unique domains"; silent "check 6" "*.test.example"
