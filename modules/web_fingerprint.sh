@@ -150,8 +150,14 @@ fi
 for path in robots.txt sitemap.xml .git/HEAD .env crossdomain.xml phpinfo.php; do
   CODE=$(curl -sk --max-time 5 -o /dev/null -w "%{http_code}" "${TARGET%/}/$path" 2>/dev/null)
   if [[ "$CODE" == "200" ]]; then
-    warn "Accessible: ${BOLD}${TARGET%/}/$path${RESET}  $(risk_badge MEDIUM)"
-    log_report "[ACCESSIBLE] $path"
+    case "$path" in
+      robots.txt|sitemap.xml|crossdomain.xml)      # files that are meant to be read
+        info "Accessible: ${BOLD}${TARGET%/}/$path${RESET}"
+        log_report "[ACCESSIBLE] $path" ;;
+      *)
+        error "Anyone can read ${BOLD}${TARGET%/}/$path${RESET}  $(risk_badge HIGH)"
+        log_report "[FINDING] Anyone can read $path — CRITICAL" ;;
+    esac
   fi
 done
 

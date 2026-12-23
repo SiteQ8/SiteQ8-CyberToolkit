@@ -73,7 +73,7 @@ for sub in "${WORDLIST[@]}"; do
     DANGLING_SVCS="github.io|heroku|s3.amazonaws.com|netlify.app|surge.sh|ghost.io"
     if echo "$CNAME" | grep -qE "$DANGLING_SVCS"; then
       error "  Possible subdomain takeover! CNAME points to external service $(risk_badge HIGH)"
-      log_report "[CRITICAL] Potential subdomain takeover: $FULL -> $CNAME"
+      log_report "[FINDING] Possible subdomain takeover: $FULL -> $CNAME — CRITICAL"
     fi
     FOUND=$((FOUND+1))
   fi

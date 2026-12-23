@@ -76,6 +76,7 @@ The log analyzer has a demo that needs no log of your own: choose 10, then 4. Th
 
 - Checks 6 and 7 send the name or the address you give them to crt.sh and ipinfo.io.
 - When a name points to another name, check 6 shows that other name where it says IP.
+- Check 8 goes by the answer 200, so a site that gives 200 to every address looks as if all six files were there.
 - When the password auditor reads a file, it shows each password on the screen.
 - The header score counts a header when its value protects, so `max-age=0` or `unsafe-url` earns nothing. In version 1.0.0 any value counted, so a site can score lower now without having changed.
 - An old protocol is tried only if your own `openssl` still speaks it. Where it does not, the TLS check says that the protocol was not tested.

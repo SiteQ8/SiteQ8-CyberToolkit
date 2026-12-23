@@ -3,7 +3,7 @@
 
 source "$(dirname "${BASH_SOURCE[0]}")/colors.sh"
 
-REPORT_DIR="${REPORT_DIR:-$(dirname "${BASH_SOURCE[0]}")/../reports}"
+REPORT_DIR="${REPORT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/reports}"
 
 # ─── Logging Helpers ──────────────────────────────────────────────────────────
 info()    { echo -e "  ${CYAN}[*]${RESET} $*"; }

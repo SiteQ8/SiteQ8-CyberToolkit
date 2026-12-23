@@ -30,7 +30,7 @@ PAGE = b'''<html><head><title>Test page</title><meta name="generator" content="W
 <script src="/jquery-3.7.1.min.js"></script></head><body>We track parcels.</body></html>'''
 class Page(http.server.BaseHTTPRequestHandler):
     def do_GET(self, body=True):
-        self.send_response_only(200 if self.path in ('/', '/robots.txt') else 404)
+        self.send_response_only(200 if self.path in ('/', '/robots.txt', '/.env') else 404)
         for name, value in HEADERS: self.send_header(name, value)
         self.end_headers()
         if body: self.wfile.write(PAGE)
@@ -64,6 +64,8 @@ case "$*" in
   "+short A ns1.test.example.") echo 192.0.2.53 ;;
   "+short TXT test.example") echo '"v=spf1 +all"' ;;
   "+short www.test.example A") echo 192.0.2.10 ;;
+  "+short NS leaky.example") echo ns1.leaky.example. ;;
+  "AXFR leaky.example @ns1.leaky.example") echo "leaky.example. 3600 IN SOA ns1.leaky.example. admin.leaky.example. 1 7200 900 1209600 300" ;;
 esac
 SH
 cat > "$T/bin/whois" <<'SH'
@@ -111,6 +113,7 @@ for n in 1 2 4; do run "$n" 127.0.0.1 '\n'; writes "check $n" $'Target  : 127.0.
 for n in 3 6 7; do run "$n" test.example; writes "check $n" $'Target  : test.example\n'; done
 for n in 5 8; do run "$n" "http://127.0.0.1:$HTTP"; writes "check $n" "Target: http://127.0.0.1:$HTTP"; done
 run 3 '' 'test.example\n'; writes "check 3, target typed at the prompt" $'Target  : test.example\n'
+silent "the path of the report" "/lib/../"
 run 5 '' '\n'; prints "check 5 without a target" "No target specified."; silent "check 5 without a target" "Fetching"
 
 # ── What each check finds ─────────────────────────────────────────────────────
@@ -119,6 +122,8 @@ prints "check 2" "Port 22  tcp ssh"; prints "check 2" "Port 80  tcp http"; silen
 
 run 3 test.example
 prints "check 3" "ns1.test.example.  → 192.0.2.53"; prints "check 3" "SPF uses +all"
+
+run 3 leaky.example; writes "check 3, a zone that is given away" "[FINDING] Zone transfer succeeded on ns1.leaky.example"
 
 run 4 127.0.0.1 "$LONG\n"
 prints "check 4, long certificate" "Certificate valid for"; prints "check 4, long certificate" "a-long-name-60.test.example"
@@ -146,6 +151,7 @@ prints "check 7, alias" "www.sub1.example → 192.0.2.20"
 run 8 "http://127.0.0.1:$HTTP"
 prints "check 8" "Detected: WordPress"; prints "check 8" "jQuery  v3.7.1"; prints "check 8" "Title:       Test page"
 silent "check 8" "Ruby on Rails"
+writes "check 8" "[FINDING] Anyone can read .env"; writes "check 8" "[ACCESSIBLE] robots.txt"
 
 run 10 '' '4\n'
 prints "check 10" "Path Traversal: 2 events"; silent "check 10" "syntax error"

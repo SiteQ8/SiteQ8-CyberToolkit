@@ -135,7 +135,7 @@ while IFS= read -r ns; do
       echo "$AXFR" | grep -v "^;" | while IFS= read -r line; do
         [[ -n "$line" ]] && echo -e "  ${RED}$line${RESET}"
       done
-      log_report "[CRITICAL] Zone transfer succeeded on $ns"
+      log_report "[FINDING] Zone transfer succeeded on $ns — CRITICAL"
       AXFR_FOUND=true
     fi
   else
